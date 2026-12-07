@@ -1,0 +1,85 @@
+{
+  "search_roots": [
+    "<downloads>",
+    "<user_home>/Documents/Codex",
+    "<user_home>/runs",
+    "<user_home>/output",
+    "<historical_outputs>",
+    "<user_home>/TLTLf"
+  ],
+  "keywords": [
+    "verification_only",
+    "z_only",
+    "Z_BP_top10_only",
+    "satisfaction_only",
+    "MLPBinaryClassifier"
+  ],
+  "records": [
+    {
+      "source": "<downloads>/combined_all_runs.csv",
+      "sha256": "f079f568aa5f92538b0ca4d8320dc1e66c9d5063e98e02a74bffb0f5ff84b42f",
+      "decision": "not reusable: historical aggregate only, no aligned predictions/checkpoint; historical split identity unverified for Electronics; old parser/cohort for Cosmetics"
+    },
+    {
+      "source": "<downloads>/combined_all_runs (1).csv",
+      "sha256": "1f5ab937961c28dfdb43d1ae4d6e00875566385ae6c5249b4c027512a0a58ef7",
+      "decision": "not reusable: historical aggregate only, no aligned predictions/checkpoint; historical split identity unverified for Electronics; old parser/cohort for Cosmetics"
+    },
+    {
+      "source": "<downloads>/cosmetics_first_window_results_clean_names_v6_withBD_len20_fullfusion_dataset3.csv",
+      "sha256": "fccd6f196b86c0090e13924cfe19ce13b8825ade0540d7091cd9f916682d2ba5",
+      "decision": "not reusable: historical aggregate only, no aligned predictions/checkpoint; historical split identity unverified for Electronics; old parser/cohort for Cosmetics"
+    },
+    {
+      "source": "<downloads>/experiment results_dataset1.zip",
+      "sha256": "7aa29426b11458c1d8242ff940fa9083877c91df8b3b89ba588b25bea8e3f9ae",
+      "decision": "not reusable: historical unprotected split; aggregate CSV archive contains no weights or session predictions"
+    },
+    {
+      "source": "<historical_outputs>/behavior_ltl_top20_supplement_20260526_161304/predictions_by_run.csv",
+      "sha256": "6094c15c6ef6433f60b29fbcb0a8ff5992e99df58e13fcd9aff7faeb2ccfbb4a",
+      "decision": "not reusable: scientific_top20 K=20 behavior-only/old split; row_index predictions do not establish protected Act+Rel K=10 alignment"
+    },
+    {
+      "source": "<work_dir>/colab_1.ipynb",
+      "sha256": "4b4d0ab9240451b318e3444c1fd9af23870bddf097e0ba54f41ce3c03adef81a",
+      "decision": "historical code/output only; no established current-protocol pure-z artifact"
+    },
+    {
+      "source": "<work_dir>/colab_2.ipynb",
+      "sha256": "ae80b24dd68fb4c67cc9e1151375267f2881bb56dd8b6a7d6cde425c2a14dd83",
+      "decision": "historical code/output only; no established current-protocol pure-z artifact"
+    },
+    {
+      "source": "<work_dir>/colab_3.ipynb",
+      "sha256": "67b5e07ff70515c16480cd3b0c7414b6843731f328f81e1bd4fce63a1d25c97c",
+      "decision": "historical code/output only; no established current-protocol pure-z artifact"
+    },
+    {
+      "source": "<work_dir>/electronics_nb_0.ipynb",
+      "sha256": "72b01b24ec5f90f70b45b623d8e89b82775936b8f099c1e4c12f54e1215de7e3",
+      "decision": "historical code/output only; no established current-protocol pure-z artifact"
+    },
+    {
+      "source": "<work_dir>/electronics_nb_1.ipynb",
+      "sha256": "9cdd4b3e61af4ce886b3b52dfff216748c22b94a31cef21599526ab9d1559959",
+      "decision": "historical code/output only; no established current-protocol pure-z artifact"
+    }
+  ],
+  "Coveo_historical_split_evidence": {
+    "historical_seed42_test_formula_pool_overlap": 1808,
+    "protected_seed42_test_formula_pool_overlap": 0,
+    "historical_test_ID_SHA256": "99194b66c31619c06925b178ba5007036d689346ba4daeb8a476211a757febdd",
+    "protected_test_ID_SHA256": "5f049d32a0085f96585adb00853be65bd9d1737451df7a9357a298a0e70ab7ea",
+    "receipts": [
+      "<audit_dir>/coveo_formula_training_overlap.csv",
+      "<audit_dir>/protected_split_audit.csv"
+    ]
+  },
+  "decision_by_dataset": {
+    "Coveo": "New seed-42 pure-z model required. No matching, provenance-verified pure-z predictions or checkpoint found locally.",
+    "Electronics": "New seed-42 pure-z model required. No matching, provenance-verified pure-z predictions or checkpoint found locally.",
+    "Cosmetics": "New seed-42 pure-z model required. No matching, provenance-verified pure-z predictions or checkpoint found locally."
+  },
+  "publication_note": "Raw notebook excerpts, historical row payloads and absolute local paths are retained privately and omitted from this public summary."
+}

@@ -1,0 +1,44 @@
+{
+  "replicates": 1500,
+  "base_seed": 20261113,
+  "definition": "SE is sample SD of bootstrap metric estimates; paired deltas computed within shared replicates. No division by sqrt(B).",
+  "units": {
+    "Coveo": "session",
+    "Electronics": "user",
+    "Cosmetics": "user"
+  },
+  "conditional_on": "saved fitted models, thresholds, split, formula basis",
+  "setting": "neural_all",
+  "checks": {
+    "Coveo": {
+      "n": 38490,
+      "n_units": 38490,
+      "seed": 20773876,
+      "cluster_map_sha256": null,
+      "source_user_ids_equal": null,
+      "max_fusion_replicate_difference": 0.0,
+      "point_and_weighted_bootstrap_match_sklearn": true
+    },
+    "Electronics": {
+      "n": 21062,
+      "n_units": 20327,
+      "seed": 30306040,
+      "cluster_map_sha256": "565e40c3f4d2efa1e8959a2f61d663e67555169908603227f80541e2254e43d4",
+      "source_user_ids_equal": true,
+      "max_fusion_replicate_difference": 0.0,
+      "point_and_weighted_bootstrap_match_sklearn": true
+    },
+    "Cosmetics": {
+      "n": 25836,
+      "n_units": 18095,
+      "seed": 21339423,
+      "cluster_map_sha256": "27c90a23ee44ca655e3360185c2c2210757ddc40c2eceec32ff8c63f3bd5247b",
+      "source_user_ids_equal": true,
+      "max_fusion_replicate_difference": 0.0,
+      "point_and_weighted_bootstrap_match_sklearn": true
+    }
+  },
+  "scorer_source": "<repository>/experiments/2026-11-16/scripts/recompute_bootstrap_from_private_predictions.py",
+  "scorer_source_lf_sha256": "d3fc512698c8c9542a689a0f5cae7b9d58b5da9c7e6c64808cfb60dedecb2b3a",
+  "contrast": "Short+Full-LTLf minus LTLf-only; shared original Table 2 resamples"
+}

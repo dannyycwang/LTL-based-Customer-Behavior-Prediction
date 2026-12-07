@@ -1,0 +1,97 @@
+Act+Rel LTLf-only (full history)：完成報告
+
+三個資料集均為「新訓練」。已查找本機原研究 workspace、Downloads、歷史 runs、Colab 匯出、CSV/NPZ、checkpoint 與 predictions；未找到能驗證符合指定 Table 2 條件的既有純公式模型。沒有缺少基準資料，也沒有使用 fusion 模型清零 raw branch 代替本實驗。
+
+結果（estimate ± 1 bootstrap SE；Table 2 的三位小數）
+資料集       狀態       test N / positives     MCC             AP
+Coveo        新訓練     38,490 / 7,698         0.847 ± 0.003   0.807 ± 0.004
+Electronics  新訓練     21,062 / 4,213         0.686 ± 0.005   0.582 ± 0.006
+Cosmetics    新訓練     25,836 / 5,140         0.625 ± 0.005   0.593 ± 0.006
+
+完整精度見 results.csv。AP 使用 average precision，不是梯形積分 PR-AUC。MCC 使用預先固定的 validation-selected / protocol-fixed threshold。
+
+配對差異：Short+Full-LTLf 減 LTLf-only（同一次重抽樣）
+資料集       ΔMCC              ΔAP
+Coveo        +0.017 ± 0.002     +0.071 ± 0.004
+Electronics  +0.016 ± 0.002     +0.140 ± 0.007
+Cosmetics    -0.003 ± 0.002     +0.065 ± 0.005
+完整精度、配對 SE 與 percentile 95% intervals 見 paired_deltas.csv。
+Cosmetics 的 ΔMCC 95% interval = [-0.0073990867, 0.0011999047]，不能寫成 fusion 在三個資料集的 MCC 皆提升。三個資料集的 AP 差異皆為正。
+
+本機來源與沿用判斷
+原研究 workspace：<workspace>
+以下 AUDIT 指該 workspace 的 outputs/research_audit；WORK 指其 work。
+
+Coveo：
+基準 run = AUDIT/runs/protected_first_v1_seed42_full_ltlf。
+輸入來源 = <downloads>/browsing_draw_random4_sessions_product_compact.csv。
+沿用該 run 的 features.npy，按原 replay 的 protected_split 及 reconstructed_split_seed_42.npz 重建索引。三個 split 的 ID/label CSV 雜湊均等於 Table 2 config；20,000 個公式訓練樣本全部留在 train。
+原始 source CSV SHA-256 = b21e5e8535cbfce96284809064e3cf87d5f965dd83b4be9e16e0befea065f0eb。
+features.npy SHA-256 = 80968deb6f5c1a230e737962c39a056d2d6d53f5c7c6ea83fb2ca52e5873b2f1。
+frozen basis SHA-256 = 43ab25d24da8f61df9aacade1fa31da7792850f1877a23bd3c42c399f6700dee。
+Downloads/experiment results_dataset1.zip 中的 pc_no_dwell_fixedF42_fullcheck_top10 / verification_only 確實是歷史 K=10 fullcheck MLP，但使用舊 split；舊 seed-42 test 與 formula pool 重疊 1,808 筆，protected test 為 0。相同 test 筆數不能證明 split 相同。該 zip 只有 aggregate CSV，沒有可沿用的相符 checkpoint/predictions。
+
+Electronics：
+基準 run = AUDIT/runs/electronics_act_rel_seed42_v1_full_ltlf。
+split = WORK/electronics_rebuild/electronics_ready_noleak/electronics_splits/seed_42/{train,val,test}.csv。
+features = WORK/electronics_rebuild/seed42_act_rel_features/full_ltlf.npz。
+features SHA-256 = fc19fa65c612cc625902c5f4bccb5c985e4617d5d9db0830a47b131b2cd56e36。
+frozen basis SHA-256 = 8f874d35ab9037d67cd51e2cdcdd787ed33b0e57fe05c1f25a840b29aefef919。
+所有 split 的來源雜湊等於 Table 2 config 及 seed42_feature_manifest.json；NPZ 的 session_id_hash、y 與 formulas 順序逐項吻合。
+Downloads/combined_all_runs.csv 與 combined_all_runs (1).csv 有 ZB5_only/ZB10_only 的 verification_only 彙總；其條件名稱/維度亦存在差異，且沒有能證明與已稽核重建 split、basis、feature file 相同的個別預測或 checkpoint，因此沒有沿用。原歷史 split 檔案 identity 不可得的限制，與 Table 2 原 protocol 相同。
+
+Cosmetics：
+基準 run = AUDIT/runs/cosmetics_pre_purchase_act_rel_seed42_v1_full_ltlf。
+split = WORK/cosmetics_pre_purchase_seed42/{train,val,test}.csv。
+features = WORK/cosmetics_pre_purchase_seed42/features/full_ltlf/Z_BP_top10_cosmetics_dec.npz。
+features SHA-256 = b328ec92a88e47f91481f7aa031f59280f882cd53d25abd3d08b9fc08b24f26a。
+frozen basis SHA-256 = 143b85f57443ab6b4580edabb115fb4589e975a4477b26a49404cbeb0e7ff662。
+所有 split 的來源雜湊等於 Table 2 config 及 pre-purchase feature manifest；NPZ 的 ID、label 和公式順序一致。使用修正版 parse_event_trace：空白分隔 events，+ 分隔 event 內 propositions。完整重算全部資料的 bits 並確認一致。
+Downloads/cosmetics_first_window_results_clean_names_v6_withBD_len20_fullfusion_dataset3.csv 的 Z_BP_top10_only 是歷史 parser/cohort 的結果；其 Drive checkpoint 路徑不構成本機 checkpoint，也不能替代修正後 pre-purchase 實驗。B、BD、BDP 與其他 K 亦不符合本條件。
+本次不重新學習或重選公式。保留 Table 2 的既有 frozen basis 轉移設定及其歷史公式 fitting/ranking provenance 限制。
+
+訓練與模型選擇
+三者均從頭訓練，split seed = initialization seed = 42。AdamW lr=0.001、weight_decay=0.0001；訓練集負正比例作 BCEWithLogitsLoss positive weight；gradient clipping norm=1。
+Coveo：原 ZDataset / MLPBinaryClassifier，hidden=64、dropout=0.1，4,929 parameters。batch=256，25 epochs，patience=999。依 validation F1@0.5 選 checkpoint；再以原 0.05:0.01:0.95 validation-F1 grid 選 threshold。最佳 epoch=19；實跑 25；threshold=0.4599999999999999。
+Electronics：原 FusionClassifier(feature_pack="verification_only")，9,089 parameters，沒有 raw_encoder。batch/eval_batch=256，最多 20 epochs，patience=4，validation AP 選 checkpoint。最佳 epoch=12；實跑 16；threshold=0.5。
+Cosmetics：原 CosmeticsPredictor(mode="z_only")，9,345 parameters，raw_encoder=None。batch=512、eval_batch=1024，最多 25 epochs，patience=5，validation MCC 選 checkpoint。最佳 epoch=1；實跑 6；threshold=0.5。
+forward 僅接收 z 或 {'z': z}，shape=N×10。ID、labels 只用於切分/對齊與 supervised loss，不傳入 model.forward。沒有 raw events、length、Counts、transitions 或 dwell 額外輸入。
+原模型 source 經 Windows CRLF->LF 複製至 private/source_lf，LF bytes 的 SHA-256 與原 Table 2 記錄完全相同；原 repo 檔案未更改。
+環境：Python 3.10.0、torch 2.11.0+cu128、CUDA 12.8、RTX 4060 Laptop GPU，與基準相同。
+使用者休眠期間原程序仍存在；Coveo epoch 日誌的 elapsed_sec 含休眠時間，不能作訓練時間 benchmark。訓練 epoch、RNG、模型選擇及預測驗證正常。
+
+已完成的驗證
+1. 三個本機 fusion configs 與公開 Table 2 configs 的 JSON 內容相同。
+2. 來源雜湊、train/val/test ID 與標籤、frozen basis 與順序一致；所有 session IDs 唯一。
+3. 三個資料集的每一筆 full-history 十欄 satisfaction bits 都重新 model-check 並與原 matrix 完全一致。
+4. 原 fusion predictions 與本次 test 順序/labels 一致，從機率重算的 MCC/AP 等於 Table 2 原值。
+5. 三個純公式 best_model.pt 獨立重載，僅以 z 重算 val/test；最大機率差 < 3e-8，屬 CSV float32 round-trip。重載的 validation 最佳 epoch、score 和 threshold 與選擇日誌一致。詳見 audit/checkpoint_verification.json。
+6. Bootstrap 直接重用原統計腳本的 scorer；point estimates 與帶 sample weights 的一次 bootstrap 均比對 sklearn。沿用 base_seed=20261113 及原 neural_all dataset seed 推導，1,500 次抽樣。Coveo 抽 38,490 sessions；Electronics 抽 20,327 users；Cosmetics 抽 18,095 users。user maps 與對應 source test split 的 user_id 逐筆一致。
+7. 每個資料集全部 1,500 次 fusion MCC/AP replicates 與既有 statistics/*_neural_all_replicates.npz 完全一致（最大差 0）。配對差異使用同一抽樣的 fusion estimate 減 only estimate。SE=std(ddof=1)，不除以 sqrt(1500)。
+
+交付檔案
+results.csv：三資料集完整精度指標與 SE、n、threshold、epochs、bootstrap units/seeds。
+paired_deltas.csv：配對差異、SE、95% percentile bounds。
+neural_row.tex：可直接貼入原 tables/neural.tex 的一列，欄位順序/小數位/\vse 巨集沿用 Table 2。
+neural_with_ablation.tex：包含新列的完整 table 副本；原 tables/neural.tex 未更動。
+manuscript_suggestions.tex：§4.1、§4.2 各一段英文建議。
+configs/{coveo,electronics,cosmetics}.json：訓練與資料 fingerprint 設定。
+audit/{coveo,electronics,cosmetics}.json：逐資料集匹配證據。
+audit/reuse_search.json：已找到的舊 run、來源、歷史條件及拒絕沿用原因。
+statistics/protocol.json 及 *_replicates.npz：抽樣設定、驗證結果和彙總 replicate arrays。
+private/：個別預測、IDs、checkpoint、epoch logs、selection.json、來源副本，已列入 .gitignore，僅留本機。
+
+重跑命令（在本交付目錄中）
+python -u run_ablation.py --dataset all
+python -u summarize.py
+python -u verify_checkpoints.py
+或 PowerShell：.\reproduce.ps1
+
+只檢查資料：python -u run_ablation.py --dataset all --audit-only
+指定資料集：python -u run_ablation.py --dataset cosmetics
+已有純公式 checkpoint 重算：python -u run_ablation.py --dataset cosmetics --inference-only
+完成的 run 預設保留；中斷的 run 從 last_checkpoint.pt（含 optimizer/RNG）恢復。
+paths.local.json 指向本機原 workspace；其他機器先依 paths.example.json 設定。需要原 private source/splits/features/fusion predictions 和 user cluster maps。重建新的獨立輸出時應複製本實驗目錄而不帶 private/runs，以保留本次已完成檔案。
+原始研究檔案、基準 runs、論文既有 table 均保留，沒有發佈或上傳個別資料。
+
+GitHub 公開版：本機絕對路徑已替換為通用代稱；舊 Colab 原始摘錄及逐筆歷史 payload 留在 private/publication_originals。公開數值、模型設定和來源 SHA-256 保持不變。

@@ -1,0 +1,5 @@
+{
+  "audit_dir": "/path/to/original/workspace/outputs/research_audit",
+  "work_dir": "/path/to/original/workspace/work",
+  "coveo_data": "/path/to/browsing_draw_random4_sessions_product_compact.csv"
+}

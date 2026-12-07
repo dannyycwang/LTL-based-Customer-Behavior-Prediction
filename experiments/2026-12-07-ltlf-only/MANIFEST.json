@@ -1,0 +1,108 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "24aa9815cf465b2e5c388a36d69e205a7595578a0a95cfd993ef07b6fcd3eff7"
+    },
+    {
+      "path": "audit/anchor_receipts.json",
+      "sha256": "05829aead0068d5408fc586386d748788c13a8817da0b870e9679d339b0e446f"
+    },
+    {
+      "path": "audit/checkpoint_verification.json",
+      "sha256": "98edc5f9c8f57845560ea76221a0e4a9b60f0333670a310b41c4761672d3727c"
+    },
+    {
+      "path": "audit/cosmetics.json",
+      "sha256": "039e5c2ecab6a888eb6b5682adb17c60c4465f03cd7b1f0d0da734d90fd4f7e9"
+    },
+    {
+      "path": "audit/coveo.json",
+      "sha256": "c679caaa7e908a99ea64fff88b67bdeae1824405185cb8ee99b62aa9fe780c1b"
+    },
+    {
+      "path": "audit/electronics.json",
+      "sha256": "bafdcc9737d18a8749d4a7ddc2416412f335f1ab865bec948a408b7aa866d475"
+    },
+    {
+      "path": "audit/reuse_search.json",
+      "sha256": "cd2f539f58de468e92748445fc535f182e51d6266757357dbd44344525c030fd"
+    },
+    {
+      "path": "configs/cosmetics.json",
+      "sha256": "645c441605db0ede118aa4eda40be386bec2627a84f1e1e1aae3bb2574a50c7a"
+    },
+    {
+      "path": "configs/coveo.json",
+      "sha256": "75d404a273c7e90ef3aca785191d010773733fc2b3e46e50592785167f82a4e9"
+    },
+    {
+      "path": "configs/electronics.json",
+      "sha256": "3f0e7a46debdc087d1fcac4b171e32a215a70d9553f184bd97f8ce0aa7d87a3c"
+    },
+    {
+      "path": "manuscript_suggestions.tex",
+      "sha256": "99d6044803d45ce21cbf18bffd2b9b648b5d653110696b6723469c2d8857d76d"
+    },
+    {
+      "path": "neural_row.tex",
+      "sha256": "f14ca8908bc64a4ded2b44c53fa94b134814016f630a3c518361307d282d9416"
+    },
+    {
+      "path": "neural_with_ablation.tex",
+      "sha256": "1ce90610fb31c98329b866ad9f6e9eb26cb049a9a15c2012a396ff59b3dd5ac2"
+    },
+    {
+      "path": "paired_deltas.csv",
+      "sha256": "b854122e61b434444cd39fc8517f7ab40548e6a98054a49b1db65c9a116db28e"
+    },
+    {
+      "path": "paths.example.json",
+      "sha256": "050934550a346b2b1484e42a1c17a4dcfa95bf62cb6ba06b29ba7dd868bf330c"
+    },
+    {
+      "path": "REPORT.txt",
+      "sha256": "bfe4b48fded613291eee9c8be73ae5a935ab37c31b11db367ccf2c5e44cb779f"
+    },
+    {
+      "path": "reproduce.ps1",
+      "sha256": "f540756c870c099b57d985562403796506cb423dd53acbd0a4c42d448db7e3e7"
+    },
+    {
+      "path": "results.csv",
+      "sha256": "cffe87c1303a15d6f8511a7eabe808837ffd01bd015eed3eac872ef44b4ae641"
+    },
+    {
+      "path": "run_ablation.py",
+      "sha256": "028a4f4737d7b7659e82d87eb3eb4efa699c0ea2db9855f7fbf85c57a61413fd"
+    },
+    {
+      "path": "statistics/cosmetics_replicates.npz",
+      "sha256": "f6a15870e9b60ce3cd49589ae9b2354772d5a630409dd974e5995490829ee2b0"
+    },
+    {
+      "path": "statistics/coveo_replicates.npz",
+      "sha256": "8869e9e3dd63fe5afa911fb005930bb5fb090a4b16104453bcbbf9042ff44fa8"
+    },
+    {
+      "path": "statistics/electronics_replicates.npz",
+      "sha256": "cc61868e07973e928f15b39d9be637edadb42c3ae310496f554ea2a6c873bc04"
+    },
+    {
+      "path": "statistics/protocol.json",
+      "sha256": "d302c33943f176ce99ea7d1aec1eb5f06ef7c193cab389a547a23357d8f003f1"
+    },
+    {
+      "path": "summarize.py",
+      "sha256": "0e08d5f954fa039738478176f715b144f2c80bf12cc1181f96c3f09d9a6b2ac4"
+    },
+    {
+      "path": "verify_checkpoints.py",
+      "sha256": "927c4e9019fd1b71bc82a8b84e52abe349c3dc8d92ba880617199ca4ed0c0e3b"
+    }
+  ]
+}

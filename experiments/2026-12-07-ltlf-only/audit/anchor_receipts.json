@@ -1,0 +1,30 @@
+[
+  {
+    "path": "<audit_dir>/protected_split_audit.csv",
+    "sha256": "9b3840e317f619a4ee9529628d3bb8e09c0102aeb32349385782825c1fb75f81"
+  },
+  {
+    "path": "<audit_dir>/coveo_formula_training_overlap.csv",
+    "sha256": "2ba6cd866a06d6d558ec53f2e0d2555a470e3feef0cb0b431ed27bd9a2ff9617"
+  },
+  {
+    "path": "<audit_dir>/coveo_formula_sample_provenance.json",
+    "sha256": "cb78f5d740390fd08a4c8bc8397b3bb9f6cdd265fcaa6f8b83d7732b2e711f02"
+  },
+  {
+    "path": "<audit_dir>/electronics_rebuild/manifest.json",
+    "sha256": "317fa14f67506ba878519cfa8fdd66cbe0470747842acfe5f67a7c34831bfe2b"
+  },
+  {
+    "path": "<audit_dir>/electronics_rebuild/seed42_feature_manifest.json",
+    "sha256": "88c70305cad6e274cb35bec1a00350dc00cbed94b2da83d944aeac0695125eb3"
+  },
+  {
+    "path": "<audit_dir>/cosmetics_pre_purchase_seed42_comparison/feature_manifest.json",
+    "sha256": "1784d04af9d83986f7e4e3496e99a6e6ffa7f143aeea14d8f63402d26604d371"
+  },
+  {
+    "path": "<audit_dir>/cosmetics_pre_purchase_seed42_comparison/observation_boundary.json",
+    "sha256": "e93446da17325951547ad5f45e1666120843143baa54aef4dee008a36780d3af"
+  }
+]

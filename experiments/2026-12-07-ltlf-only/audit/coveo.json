@@ -1,0 +1,44 @@
+{
+  "dataset": "coveo",
+  "reference_run": "<audit_dir>/runs/protected_first_v1_seed42_full_ltlf",
+  "reference_config_sha256": "2cdcd1f5d4ac88e7b3156fdfaa0da74b0c53d7dbdee4d895d61f9018bae817df",
+  "reference_config_equal": true,
+  "status": "new_training",
+  "checks": {
+    "split_ids_and_labels_exact": true,
+    "unique_sessions": true,
+    "formula_order_exact": true,
+    "full_history_all_rows_exact": true,
+    "features_binary_N_by_10": true,
+    "fusion_predictions_aligned": true,
+    "fusion_metrics_match_Table2": true
+  },
+  "source_newlines": "Private LF copies of CRLF checkout; LF SHA-256 equals original recorded hash",
+  "feature_path": "<audit_dir>/runs/protected_first_v1_seed42_full_ltlf/features.npy",
+  "feature_sha256": "80968deb6f5c1a230e737962c39a056d2d6d53f5c7c6ea83fb2ca52e5873b2f1",
+  "split_sha256": {
+    "train": "94032d78cd9dfc351b2d8142c08d871976a34752965b2ef35768c16e37907d16",
+    "val": "04063a565c0e1fddcd40b9cd198199ba6ff9b4e4c9a2820591d1ba00329338bb",
+    "test": "5f049d32a0085f96585adb00853be65bd9d1737451df7a9357a298a0e70ab7ea"
+  },
+  "basis_sha256": "43ab25d24da8f61df9aacade1fa31da7792850f1877a23bd3c42c399f6700dee",
+  "protected_formula_pool_n": 20000,
+  "all_features_replayed": true,
+  "source_sha256": "b21e5e8535cbfce96284809064e3cf87d5f965dd83b4be9e16e0befea065f0eb",
+  "n_by_split": {
+    "train": 179616,
+    "val": 38489,
+    "test": 38490
+  },
+  "positives_by_split": {
+    "train": 35923,
+    "val": 7698,
+    "test": 7698
+  },
+  "fusion_predictions_sha256": "7fed785c2a92ee71e096227c028caa11fefcb6e5209fbea4117c27c4e5715c07",
+  "fusion_metrics": {
+    "MCC": 0.8645551269248605,
+    "AP": 0.8778079531011611,
+    "F1": 0.8919195799718274
+  }
+}

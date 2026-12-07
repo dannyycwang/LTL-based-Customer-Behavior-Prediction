@@ -1,0 +1,44 @@
+{
+  "coveo": {
+    "checkpoint_reload_pass": true,
+    "input_fields": [
+      "z"
+    ],
+    "input_dimension": 10,
+    "no_raw_encoder_parameters": true,
+    "n_params": 4929,
+    "max_probability_csv_roundtrip_difference": 2.963409428957675e-08,
+    "validation_selected_epoch": 19,
+    "validation_threshold": 0.4599999999999999,
+    "best_model_sha256": "0ac64cd1bb922568cb63ff1291f3439ed27e9aced3a9013e322b168902e6b9a4",
+    "predictions_sha256": "dac9db65dc1b5c504c6f90f5dcfc788c75de67f314f03621c6bc2db185f3726c"
+  },
+  "electronics": {
+    "checkpoint_reload_pass": true,
+    "input_fields": [
+      "z"
+    ],
+    "input_dimension": 10,
+    "no_raw_encoder_parameters": true,
+    "n_params": 9089,
+    "max_probability_csv_roundtrip_difference": 2.5384521484816958e-08,
+    "validation_selected_epoch": 12,
+    "validation_threshold": 0.5,
+    "best_model_sha256": "974fae6c7ec25bad8ccc0f77314f597fd7b719445403352f0d4f796996c8b3ba",
+    "predictions_sha256": "f7d4f1ec062cfc9edeb3828234656d9be2a22466a66b2abfebed0a421a8072ab"
+  },
+  "cosmetics": {
+    "checkpoint_reload_pass": true,
+    "input_fields": [
+      "z"
+    ],
+    "input_dimension": 10,
+    "no_raw_encoder_parameters": true,
+    "n_params": 9345,
+    "max_probability_csv_roundtrip_difference": 2.7000427227363843e-08,
+    "validation_selected_epoch": 1,
+    "validation_threshold": 0.5,
+    "best_model_sha256": "321f86e9aaf2a541153f80f92ed84ab982ab64cfbec05d313cf512166198cc77",
+    "predictions_sha256": "cb2a384e32ab67119d3097826bf3382417c7c14dfdf40fb50b045d3c8c7b4d8f"
+  }
+}
